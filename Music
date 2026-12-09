@@ -1,0 +1,2560 @@
+```html
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: dark;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#2D1036" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Thorn &amp; Blood — Glass Music &amp; 3D Vinyl Shelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            thorn: 'var(--thorn)',
+            obsidian: 'var(--obsidian)',
+            blood: 'var(--blood)',
+            opal: 'var(--opal)',
+            fae: 'var(--fae)'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --thorn: #2D1036;
+      --obsidian: #17081C;
+      --blood: #6B0733;
+      --opal: #6850AD;
+      --fae: #D97352;
+      --text-main: #F9F2F7;
+      --input-surface: #120617;
+      --input-surface-elevated: #1B0922;
+      --glass-bg: rgba(45, 16, 54, 0.44);
+      --glass-card: rgba(23, 8, 28, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --orb-1: rgba(107, 7, 51, 0.65);
+      --orb-2: rgba(104, 80, 173, 0.42);
+      --orb-3: rgba(217, 115, 82, 0.30);
+      --bg-grad-start: #17081C;
+      --bg-grad-mid: #2D1036;
+      --bg-grad-end: #1A071E;
+      --hero-grad: linear-gradient(125deg, #6B0733 0%, #4E1C5E 48%, #6850AD 78%, #D97352 100%);
+      --btn-grad: linear-gradient(135deg, #6B0733, #6850AD, #D97352);
+      --btn-grad-short: linear-gradient(135deg, #6B0733, #D97352);
+      --btn-grad-cool: linear-gradient(135deg, #6B0733, #6850AD);
+      --glow-accent: rgba(217, 115, 82, 0.85);
+      --glow-secondary: rgba(104, 80, 173, 0.60);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      background-color: var(--obsidian);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Strict Dark Surface Rules for Every Input, Search Box, Select, and Lyric Editor */
+    input,
+    input[type="text"],
+    input[type="search"],
+    textarea,
+    select {
+      color-scheme: dark;
+      background-color: var(--input-surface);
+      color: var(--text-main);
+      border-color: var(--glass-border);
+      caret-color: var(--fae);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(249, 242, 247, 0.45);
+      opacity: 1;
+    }
+
+    input:focus,
+    input[type="text"]:focus,
+    input[type="search"]:focus,
+    textarea:focus,
+    select:focus {
+      background-color: var(--input-surface-elevated);
+      border-color: var(--fae);
+      box-shadow: 0 0 0 2px rgba(217, 115, 82, 0.25);
+      outline: none;
+    }
+
+    /* Ambient Multi-Stop Mesh Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 15% 18%, var(--orb-1) 0%, transparent 48%),
+        radial-gradient(circle at 85% 22%, var(--orb-2) 0%, transparent 46%),
+        radial-gradient(circle at 75% 84%, var(--orb-3) 0%, transparent 45%),
+        linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-mid) 55%, var(--bg-grad-end) 100%);
+      transition: background 0.5s ease;
+      pointer-events: none;
+    }
+
+    .custom-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.28;
+      filter: blur(18px) saturate(1.2);
+      transition: background-image 0.5s ease, opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    /* Frosted Glass Surfaces */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 32px rgba(8, 2, 12, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+
+    .glass-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 8px 24px rgba(8, 2, 12, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.4s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--fae);
+    }
+
+    /* Dynamic Theme Gradients */
+    .theme-hero-banner {
+      background: var(--hero-grad);
+      transition: background 0.45s ease;
+    }
+
+    .theme-grad-tri {
+      background: var(--btn-grad);
+    }
+
+    .theme-grad-duo {
+      background: var(--btn-grad-short);
+    }
+
+    .theme-grad-cool {
+      background: var(--btn-grad-cool);
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(10, 4, 14, 0.35);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--fae);
+      border-radius: 999px;
+    }
+
+    /* 3D Bookshelf & Spines */
+    .shelf-perspective {
+      perspective: 1100px;
+    }
+
+    .shelf-plank {
+      background: linear-gradient(180deg, var(--glass-bg) 0%, var(--orb-1) 86%, var(--fae) 88%, var(--obsidian) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: background 0.45s ease;
+    }
+
+    .book-spine-3d {
+      position: relative;
+      width: 68px;
+      height: 224px;
+      border-radius: 7px 12px 12px 7px;
+      transform-style: preserve-3d;
+      transform: rotateY(-8deg);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      box-shadow:
+        -4px 8px 16px rgba(0, 0, 0, 0.65),
+        inset 4px 0 8px rgba(255, 255, 255, 0.22),
+        inset -4px 0 10px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .book-spine-3d::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 7px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.24);
+      border-radius: 2px;
+    }
+
+    .book-spine-3d::after {
+      content: '';
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      right: 6px;
+      width: 1px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .book-spine-3d:hover {
+      transform: rotateY(0deg) translateY(-10px) scale(1.04);
+      box-shadow:
+        0 18px 28px rgba(0, 0, 0, 0.75),
+        0 0 22px var(--orb-3),
+        inset 4px 0 8px rgba(255, 255, 255, 0.3);
+      z-index: 10;
+    }
+
+    .book-spine-3d.active-book {
+      transform: rotateY(0deg) translateY(-12px) scale(1.05);
+      outline: 2px solid var(--fae);
+      outline-offset: 3px;
+    }
+
+    .vertical-title {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      max-height: 148px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Tactile Vinyl Turntable Deck */
+    .turntable-chassis {
+      background: linear-gradient(145deg, var(--glass-bg), var(--obsidian));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 24px 48px rgba(5, 1, 8, 0.8),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18),
+        inset 0 -8px 24px rgba(0, 0, 0, 0.6);
+      transition: background 0.45s ease;
+    }
+
+    .vinyl-platter {
+      position: relative;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, transparent 31%, rgba(255,255,255,0.04) 32%, transparent 33%),
+        repeating-radial-gradient(circle at center, #0d090f 0px, #0d090f 2px, #1b1220 3px, #0d090f 4px);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.08),
+        inset 0 0 24px var(--orb-2);
+      touch-action: none;
+      cursor: grab;
+      will-change: transform;
+    }
+
+    .vinyl-platter:active {
+      cursor: grabbing;
+    }
+
+    .vinyl-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 35deg,
+        transparent 0deg,
+        rgba(255, 255, 255, 0.11) 28deg,
+        transparent 65deg,
+        transparent 180deg,
+        var(--orb-3) 215deg,
+        transparent 255deg
+      );
+      pointer-events: none;
+    }
+
+    .tonearm-pivot {
+      transform-origin: 65px 24px;
+      transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .tonearm-pivot.playing {
+      transform: rotate(24deg);
+    }
+
+    .tonearm-pivot.paused {
+      transform: rotate(0deg);
+    }
+
+    /* Range Slider Styling */
+    input[type="range"].thorn-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.16);
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"].thorn-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--fae);
+      border: 2px solid #FFF;
+      box-shadow: 0 0 10px var(--glow-accent);
+      cursor: pointer;
+    }
+
+    /* Top-Aligned Scrollable Lyrics Container (Starts at line 1 without clipping) */
+    .lyrics-scroll-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scroll-behavior: smooth;
+    }
+
+    .lyric-line {
+      transition: transform 0.25s ease, color 0.25s ease, opacity 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .lyric-line.active {
+      color: #FFFFFF;
+      transform: scale(1.05);
+      opacity: 1;
+      text-shadow: 0 0 18px var(--glow-accent), 0 0 32px var(--glow-secondary);
+    }
+
+    .lyric-line.inactive {
+      color: rgba(249, 242, 247, 0.55);
+      opacity: 0.78;
+    }
+
+    /* Equalizer Bars Animation */
+    @keyframes eqPulse {
+      0%, 100% { height: 22%; }
+      50% { height: 95%; }
+    }
+    .eq-bar {
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      height: 24% !important;
+    }
+  </style>
+</head>
+<body class="dark select-none">
+  <!-- Ambient Layered Backgrounds -->
+  <div class="ambient-bg"></div>
+  <div class="custom-bg-layer" id="customBgLayer"></div>
+
+  <!-- Hidden Audio & File Inputs -->
+  <audio id="audioElement" preload="metadata" playsinline></audio>
+  <input type="file" id="audioUploadInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.webm" multiple class="hidden" />
+  <input type="file" id="coverUploadInput" accept="image/*" class="hidden" />
+  <input type="file" id="bgUploadInput" accept="image/*" class="hidden" />
+
+  <!-- Main App Shell -->
+  <div class="relative z-10 flex flex-col md:flex-row h-[100dvh] w-full overflow-hidden p-2 sm:p-3 md:p-4 gap-2.5 md:gap-4">
+
+    <!-- LEFT SLIM NAVIGATION RAIL (Desktop/Tablet) -->
+    <aside class="hidden md:flex flex-col items-center justify-between w-20 py-5 rounded-[24px] glass-panel shrink-0">
+      <div class="flex flex-col items-center gap-6">
+        <button data-action="switch-tab" data-tab="dashboard" class="w-12 h-12 rounded-2xl theme-grad-tri flex items-center justify-center shadow-lg border border-white/20" title="Thorn & Blood">
+          <svg class="w-6 h-6 text-white pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+          </svg>
+        </button>
+
+        <nav class="flex flex-col gap-3" id="desktopNav">
+          <button data-action="switch-tab" data-tab="dashboard" class="nav-btn w-12 h-12 rounded-2xl flex items-center justify-center transition-all bg-white/15 text-fae border border-fae/50 shadow-md" title="Dashboard Home">
+            <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
+              <rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/>
+            </svg>
+          </button>
+
+          <button data-action="switch-tab" data-tab="shelf" class="nav-btn w-12 h-12 rounded-2xl flex items-center justify-center transition-all text-white/65 hover:text-white hover:bg-white/10" title="3D Bookshelf">
+            <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </button>
+
+          <button data-action="switch-tab" data-tab="player" class="nav-btn w-12 h-12 rounded-2xl flex items-center justify-center transition-all text-white/65 hover:text-white hover:bg-white/10" title="Vinyl Turntable">
+            <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+
+          <button data-action="switch-tab" data-tab="lyrics" class="nav-btn w-12 h-12 rounded-2xl flex items-center justify-center transition-all text-white/65 hover:text-white hover:bg-white/10" title="Slowed Lyrics Sync Studio">
+            <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <button data-action="add-music" class="w-12 h-12 rounded-2xl theme-grad-duo text-white flex items-center justify-center shadow-lg hover:scale-105 transition-transform border border-white/20" title="Import Local Music">
+        <svg class="w-6 h-6 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 flex flex-col min-w-0 min-h-0 gap-2.5 md:gap-3.5">
+
+      <!-- TOP FROSTED GLASS BAR -->
+      <header class="glass-panel rounded-[20px] px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="md:hidden w-9 h-9 rounded-xl theme-grad-tri flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <div id="activeVibeSubtitle" class="text-[11px] uppercase tracking-widest text-fae font-semibold truncate">Thorn &amp; Blood</div>
+            <h1 id="headerGreeting" class="text-sm sm:text-base font-bold text-white truncate">Velvet Dusk Lounge</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Quick Vibe Pill Strip (Desktop/Tablet) -->
+          <div id="headerVibePills" class="hidden xl:flex items-center gap-1.5 p-1 rounded-2xl bg-obsidian/70 border border-white/10"></div>
+
+          <!-- Glassmorphic Vibes / Themes Switcher Button -->
+          <button data-action="open-vibes" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-xs font-bold text-white flex items-center gap-1.5 shadow-sm transition-all shrink-0" title="Switch Aesthetic Vibe / Theme">
+            <span class="w-2.5 h-2.5 rounded-full bg-fae border border-white/60 pointer-events-none"></span>
+            <span class="hidden sm:inline pointer-events-none">Vibes</span>
+            <span class="sm:hidden pointer-events-none">Vibe</span>
+          </button>
+
+          <!-- Search Input (Explicit Dark Surface) -->
+          <div class="relative hidden lg:block">
+            <input type="search" id="searchInput" placeholder="Search shelf or artist..."
+              style="background-color: var(--input-surface); color: var(--text-main);"
+              class="w-44 xl:w-52 pl-8 pr-3 py-1.5 rounded-xl border border-fae/40 text-xs focus:outline-none focus:border-fae" />
+            <svg class="w-3.5 h-3.5 text-fae/75 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+
+          <!-- Install App Hint Button -->
+          <button data-action="open-install" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white/80 shrink-0" title="Add to Home Screen">
+            <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </button>
+
+          <!-- Add Music Button -->
+          <button data-action="add-music" class="px-3 sm:px-3.5 py-2 rounded-xl theme-grad-tri text-white text-xs sm:text-sm font-semibold shadow-md hover:brightness-110 active:scale-95 transition-all flex items-center gap-1.5 border border-white/20 shrink-0">
+            <span class="pointer-events-none">+ Add Music</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW CONTAINER -->
+      <main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden pr-0.5 space-y-3.5" id="viewsContainer">
+
+        <!-- ========================================================= -->
+        <!-- 1. DASHBOARD HOME VIEW                                    -->
+        <!-- ========================================================= -->
+        <section id="view-dashboard" class="space-y-4 pb-2">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+            <!-- Left / Center 8 Columns: Hero Banner + Shelf Preview -->
+            <div class="lg:col-span-8 space-y-4">
+              <div class="theme-hero-banner relative overflow-hidden rounded-[24px] p-5 sm:p-6 border border-white/15 shadow-2xl">
+                <div class="absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-fae/30 blur-2xl pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div class="space-y-2.5 max-w-md">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-obsidian/60 border border-white/20 text-fae">
+                      <span class="w-2 h-2 rounded-full bg-fae animate-ping"></span>
+                      Featured Vinyl Deck
+                    </span>
+                    <h2 id="heroTrackTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+                      Nocturne in Blood &amp; Opal
+                    </h2>
+                    <p id="heroTrackArtist" class="text-xs sm:text-sm text-white/80 line-clamp-2">
+                      Thorn &amp; Blood Velvet Synth • Built-in Demo Track (Slowed Ready)
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                      <button data-action="toggle-play" id="heroPlayBtn" class="px-5 py-2.5 rounded-2xl bg-obsidian text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg hover:scale-105 transition-transform border border-white/15">
+                        <span id="heroPlayIcon" class="pointer-events-none">▶</span>
+                        <span id="heroPlayLabel" class="pointer-events-none">Play Now</span>
+                      </button>
+                      <button data-action="switch-tab" data-tab="player" class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-semibold text-xs sm:text-sm border border-white/20">
+                        Open Turntable
+                      </button>
+                      <button data-action="switch-tab" data-tab="shelf" class="px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/15">
+                        3D Shelf
+                      </button>
+                    </div>
+                  </div>
+
+                  <div data-action="switch-tab" data-tab="player" class="cursor-pointer self-center sm:self-auto relative w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-obsidian/90 border-4 border-white/20 shadow-2xl flex items-center justify-center shrink-0 group">
+                    <img id="heroCoverImg" alt="Album Cover" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-fae/70 transition-transform duration-500 group-hover:scale-105 pointer-events-none" />
+                    <div class="w-3.5 h-3.5 rounded-full bg-obsidian border border-white/40 absolute pointer-events-none"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Horizontal 3D Shelf Preview Row -->
+              <div class="glass-panel rounded-[24px] p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-sm sm:text-base font-bold text-white">3D Shelf Quick-Pick</h3>
+                    <p class="text-[11px] text-white/60">Tap any spine to spin, or open the full 3D library to customize colors</p>
+                  </div>
+                  <button data-action="switch-tab" data-tab="shelf" class="text-xs font-semibold text-fae hover:underline flex items-center gap-1">
+                    Full 3D Shelf <span>→</span>
+                  </button>
+                </div>
+
+                <div id="dashboardShelfRow" class="flex items-end gap-3.5 overflow-x-auto py-3 px-2 shelf-perspective"></div>
+              </div>
+            </div>
+
+            <!-- Right 4 Columns: Glass Stats & Quick Queue -->
+            <div class="lg:col-span-4 space-y-4">
+              <div class="glass-panel rounded-[24px] p-4 sm:p-5 space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-bold text-white">Session &amp; Speed</h3>
+                  <span id="speedBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-opal/40 border border-opal text-white">1.00x Normal</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="glass-card rounded-2xl p-2.5">
+                    <div id="statTotalTracks" class="text-lg font-extrabold text-fae">2</div>
+                    <div class="text-[10px] text-white/60 uppercase">Books</div>
+                  </div>
+                  <div class="glass-card rounded-2xl p-2.5">
+                    <div id="statListenTime" class="text-lg font-extrabold text-opal">0m</div>
+                    <div class="text-[10px] text-white/60 uppercase">Listened</div>
+                  </div>
+                  <div class="glass-card rounded-2xl p-2.5">
+                    <div id="statLyricsCount" class="text-lg font-extrabold text-white">2</div>
+                    <div class="text-[10px] text-white/60 uppercase">Synced</div>
+                  </div>
+                </div>
+
+                <!-- Quick Playback Speed Pills -->
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] text-white/65 font-medium">Slowed / Tempo Control</span>
+                    <button data-action="toggle-reverb-pitch" id="reverbPitchBtn" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-fae/25 border border-fae/50 text-fae">
+                      Deep Slowed Pitch: ON
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    <button data-action="set-speed" data-speed="0.75" class="speed-pill py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10">0.75x</button>
+                    <button data-action="set-speed" data-speed="0.85" class="speed-pill py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10">0.85x</button>
+                    <button data-action="set-speed" data-speed="1" class="speed-pill py-1.5 rounded-xl text-xs font-semibold bg-fae/30 border border-fae text-white">1.0x</button>
+                    <button data-action="set-speed" data-speed="1.15" class="speed-pill py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10">1.15x</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Queue Card -->
+              <div class="glass-panel rounded-[24px] p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-bold text-white">Library Queue</h3>
+                  <button data-action="add-music" class="text-[11px] text-fae font-semibold hover:underline">+ Import</button>
+                </div>
+                <!-- Mobile Search Fallback -->
+                <div class="lg:hidden">
+                  <input type="search" id="mobileSearchInput" placeholder="Search tracks..."
+                    style="background-color: var(--input-surface); color: var(--text-main);"
+                    class="w-full px-3 py-1.5 rounded-xl border border-fae/40 text-xs focus:outline-none focus:border-fae" />
+                </div>
+                <div id="dashboardQueueList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. 3D BOOKSHELF VIEW                                      -->
+        <!-- ========================================================= -->
+        <section id="view-shelf" class="hidden space-y-4 pb-4">
+          <div class="glass-panel rounded-[24px] p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-white">3D Velvet Bookshelf</h2>
+                <p class="text-xs text-white/65">Each song is a custom-colored 3D book. Tap a book to open its 2-page spread, customize spine colors, or spin it.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button data-action="add-music" class="px-3.5 py-2 rounded-xl theme-grad-duo text-xs font-bold text-white border border-white/20">
+                  + Add Songs to Shelf
+                </button>
+              </div>
+            </div>
+
+            <div class="shelf-perspective space-y-6">
+              <div class="shelf-plank rounded-[22px] p-5 sm:p-7 min-h-[290px] flex flex-wrap items-end gap-4 sm:gap-5" id="fullBookshelfGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. TACTILE VINYL TURNTABLE & VISUAL PLAYER VIEW           -->
+        <!-- ========================================================= -->
+        <section id="view-player" class="hidden space-y-4 pb-4">
+          <div class="glass-panel rounded-[24px] p-4 sm:p-6 relative overflow-hidden">
+            <!-- Top Controls Row -->
+            <div class="flex items-center justify-between gap-2 mb-4 relative z-20">
+              <div class="inline-flex rounded-xl p-1 bg-obsidian/80 border border-white/10">
+                <button id="modeTurntableBtn" data-action="player-mode" data-mode="turntable" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-grad-cool text-white">
+                  Turntable Deck
+                </button>
+                <button id="modeCoverBtn" data-action="player-mode" data-mode="cover" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white/65 hover:text-white">
+                  Cover &amp; Visualizer
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button data-action="open-vibes" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-fae flex items-center gap-1">
+                  <span>✨ Vibes</span>
+                </button>
+                <button data-action="toggle-full-lyrics" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5">
+                  <span>Lyrics</span>
+                </button>
+
+                <!-- Three-dots (⋮) Menu Button -->
+                <div class="relative">
+                  <button data-action="toggle-player-menu" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white font-bold" title="Customize Deck">
+                    ⋮
+                  </button>
+                  <div id="playerDropdownMenu" class="hidden absolute right-0 mt-2 w-60 rounded-2xl glass-panel p-2.5 space-y-1.5 z-40 shadow-2xl border border-white/20">
+                    <button data-action="open-vibes" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-white/10 flex items-center gap-2 text-fae">
+                      <span>✨</span> Switch App Vibe / Theme
+                    </button>
+                    <button data-action="upload-cover" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-white/10 flex items-center gap-2">
+                      <span>🖼️</span> Change Vinyl Center Photo
+                    </button>
+                    <button data-action="upload-bg" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-white/10 flex items-center gap-2">
+                      <span>🌌</span> Change Player Background
+                    </button>
+                    <button data-action="open-current-book" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-white/10 flex items-center gap-2">
+                      <span>🎨</span> Customize Book Spine Color
+                    </button>
+                    <button data-action="switch-tab" data-tab="lyrics" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-white/10 flex items-center gap-2">
+                      <span>⏱️</span> Sync Slowed Lyrics
+                    </button>
+                    <div class="pt-1 border-t border-white/10 px-2 py-1">
+                      <div class="text-[10px] text-white/55 mb-1">Playback Speed</div>
+                      <div class="grid grid-cols-4 gap-1">
+                        <button data-action="set-speed" data-speed="0.75" class="py-1 rounded bg-white/10 text-[11px] font-bold">0.75x</button>
+                        <button data-action="set-speed" data-speed="0.85" class="py-1 rounded bg-white/10 text-[11px] font-bold">0.85x</button>
+                        <button data-action="set-speed" data-speed="1" class="py-1 rounded bg-white/10 text-[11px] font-bold">1.0x</button>
+                        <button data-action="set-speed" data-speed="1.15" class="py-1 rounded bg-white/10 text-[11px] font-bold">1.15x</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Main Player Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+              <!-- Visual Deck Column -->
+              <div class="lg:col-span-6 flex flex-col items-center justify-center">
+                <!-- MODE A: TACTILE TURNTABLE DECK -->
+                <div id="turntableVisualWrap" class="turntable-chassis relative w-full max-w-[360px] aspect-square rounded-[32px] p-5 flex items-center justify-center">
+                  <div class="absolute top-4 left-4 flex items-center gap-2">
+                    <span id="turntableLed" class="w-2.5 h-2.5 rounded-full bg-white/30 transition-all"></span>
+                    <span class="text-[10px] uppercase tracking-widest text-white/50 font-bold">Direct Drive</span>
+                  </div>
+
+                  <div class="absolute bottom-3.5 left-4 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] text-white/55">
+                    Drag vinyl to scrub ↺ ↻
+                  </div>
+
+                  <!-- Spinning Vinyl Platter -->
+                  <div id="vinylPlatter" class="vinyl-platter w-[78%] aspect-square flex items-center justify-center">
+                    <div class="vinyl-sheen"></div>
+                    <div class="relative w-[42%] aspect-square rounded-full overflow-hidden border-4 border-blood shadow-inner flex items-center justify-center bg-thorn">
+                      <img id="vinylCenterImg" alt="Vinyl Label" class="w-full h-full object-cover pointer-events-none" />
+                      <div class="w-3.5 h-3.5 rounded-full bg-obsidian border border-white/40 absolute"></div>
+                    </div>
+                  </div>
+
+                  <!-- Tonearm Assembly -->
+                  <svg class="tonearm-pivot paused absolute top-4 right-4 w-24 h-56 z-20" id="tonearmSvg" viewBox="0 0 90 210">
+                    <circle cx="65" cy="24" r="18" fill="var(--thorn)" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+                    <circle cx="65" cy="24" r="7" fill="var(--fae)"/>
+                    <path d="M65 24 L65 135 L42 175" fill="none" stroke="#E5DCE2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="31" y="168" width="16" height="24" rx="4" transform="rotate(28 39 180)" fill="var(--blood)" stroke="var(--fae)" stroke-width="1.5"/>
+                  </svg>
+                </div>
+
+                <!-- MODE B: FULL COVER & AMBIENT VISUALIZER -->
+                <div id="coverVisualWrap" class="hidden relative w-full max-w-[360px] aspect-square rounded-[32px] overflow-hidden border border-white/20 shadow-2xl">
+                  <img id="fullCoverDisplayImg" alt="Cover Art" class="w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-black/25"></div>
+                  <div id="visualizerBars" class="eq-paused absolute bottom-5 left-6 right-6 h-14 flex items-end justify-center gap-1.5">
+                    <span class="eq-bar w-1.5 bg-fae rounded-full" style="animation-delay:0.0s"></span>
+                    <span class="eq-bar w-1.5 bg-opal rounded-full" style="animation-delay:0.2s"></span>
+                    <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay:0.4s"></span>
+                    <span class="eq-bar w-1.5 bg-fae rounded-full" style="animation-delay:0.1s"></span>
+                    <span class="eq-bar w-1.5 bg-blood rounded-full" style="animation-delay:0.35s"></span>
+                    <span class="eq-bar w-1.5 bg-opal rounded-full" style="animation-delay:0.5s"></span>
+                    <span class="eq-bar w-1.5 bg-fae rounded-full" style="animation-delay:0.15s"></span>
+                    <span class="eq-bar w-1.5 bg-white rounded-full" style="animation-delay:0.3s"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Track Info, Compact Lyrics Window & Transport Controls -->
+              <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
+                <div class="text-center lg:text-left space-y-1">
+                  <h2 id="playerTrackTitle" class="text-xl sm:text-2xl font-extrabold text-white truncate">Nocturne in Blood &amp; Opal</h2>
+                  <p id="playerTrackArtist" class="text-xs sm:text-sm text-fae font-medium truncate">Thorn &amp; Blood Velvet Synth</p>
+                </div>
+
+                <!-- Compact Top-Aligned Scrollable Synced Lyrics Box -->
+                <div class="glass-card rounded-[22px] relative h-48 sm:h-52 overflow-hidden flex flex-col">
+                  <div class="flex items-center justify-between px-3.5 pt-2.5 pb-1.5 shrink-0 border-b border-white/10 bg-obsidian/55">
+                    <span class="text-[10px] uppercase tracking-wider text-white/60 font-semibold">Synced Lyrics</span>
+                    <button data-action="toggle-full-lyrics" class="text-[10px] uppercase tracking-wider text-fae hover:underline font-bold">
+                      Expand ⤢
+                    </button>
+                  </div>
+                  <div id="midLyricsScroll" class="lyrics-scroll-box flex-1 w-full px-4 pt-3 pb-10 text-center space-y-2.5">
+                    <p class="text-xs text-white/50">No synced lyrics yet — open Sync Studio to tap-sync your slowed track.</p>
+                  </div>
+                </div>
+
+                <!-- Progress & Seek Slider -->
+                <div class="space-y-1.5">
+                  <input type="range" id="seekSlider" min="0" max="100" step="0.1" value="0" class="thorn-slider w-full" />
+                  <div class="flex justify-between text-[11px] font-mono text-white/70">
+                    <span id="currentTimeLabel">00:00</span>
+                    <span id="durationTimeLabel">00:00</span>
+                  </div>
+                </div>
+
+                <!-- Transport Buttons -->
+                <div class="flex items-center justify-center lg:justify-between gap-4 pt-1">
+                  <button data-action="skip" data-delta="-5" class="p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-bold text-white/80" title="Rewind 5s">
+                    -5s
+                  </button>
+                  <button data-action="prev-track" class="p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white" title="Previous">
+                    <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/></svg>
+                  </button>
+                  <button data-action="toggle-play" id="mainPlayBtn" class="w-16 h-16 rounded-full theme-grad-tri text-white flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-transform border border-white/25">
+                    <span id="mainPlayIcon" class="text-xl font-bold pointer-events-none">▶</span>
+                  </button>
+                  <button data-action="next-track" class="p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white" title="Next">
+                    <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/></svg>
+                  </button>
+                  <button data-action="skip" data-delta="5" class="p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-bold text-white/80" title="Forward 5s">
+                    +5s
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. SLOWED-MUSIC LYRICS SYNC STUDIO                        -->
+        <!-- ========================================================= -->
+        <section id="view-lyrics" class="hidden space-y-4 pb-6">
+          <div class="glass-panel rounded-[24px] p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-white">Slowed-Music Lyrics Sync Studio</h2>
+                <p class="text-xs text-white/65">
+                  Strict <span class="text-fae font-mono">MM:SS.cc</span> clamping to your actual audio duration — zero 10-minute jump bugs.
+                </p>
+              </div>
+
+              <div class="px-3.5 py-2 rounded-2xl bg-obsidian/80 border border-fae/40 flex items-center gap-3">
+                <div>
+                  <div class="text-[10px] uppercase text-white/50">Current Audio Time</div>
+                  <div id="studioLiveClock" class="text-base font-mono font-extrabold text-fae">00:00.00</div>
+                </div>
+                <button data-action="toggle-play" class="px-3 py-1.5 rounded-xl bg-blood text-white text-xs font-bold">
+                  Play / Pause
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <!-- Left 5 Cols: Paste Lyrics + Stretch LRC Tool -->
+              <div class="lg:col-span-5 space-y-3">
+                <div class="glass-card rounded-2xl p-3.5 space-y-2.5">
+                  <label for="rawLyricsTextarea" class="text-xs font-bold text-white block">1. Paste Plain Lyrics or LRC Timestamps</label>
+                  <textarea id="rawLyricsTextarea" rows="8"
+                    style="background-color: var(--input-surface); color: var(--text-main);"
+                    placeholder="Paste lyrics here (one line per row)...&#10;Example:&#10;Walking through the velvet rain&#10;Shadows dancing on the glass"
+                    class="w-full rounded-xl border border-fae/40 p-3 text-xs focus:outline-none focus:border-fae leading-relaxed"></textarea>
+
+                  <div class="flex flex-wrap gap-2">
+                    <button data-action="load-studio-lines" class="flex-1 py-2 px-3 rounded-xl theme-grad-cool text-white text-xs font-bold border border-white/15">
+                      Load Lines to Sync
+                    </button>
+                    <button data-action="save-synced-lyrics" class="py-2 px-3.5 rounded-xl bg-fae text-obsidian text-xs font-extrabold">
+                      Save Lyrics
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 1-Click Stretch Original LRC Timestamps -->
+                <div class="glass-card rounded-2xl p-3.5 space-y-2">
+                  <div class="text-xs font-bold text-white">Have Original-Speed LRC Timestamps?</div>
+                  <p class="text-[11px] text-white/60">Stretch all timestamps to fit your slowed version cleanly (clamped to song length):</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button data-action="stretch-timestamps" data-factor="1.1765" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-fae/30 text-[11px] font-semibold">
+                      For 0.85x Slowed (×1.18)
+                    </button>
+                    <button data-action="stretch-timestamps" data-factor="1.25" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-fae/30 text-[11px] font-semibold">
+                      For 0.80x Slowed (×1.25)
+                    </button>
+                    <button data-action="stretch-timestamps" data-factor="1.3333" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-fae/30 text-[11px] font-semibold">
+                      For 0.75x Slowed (×1.33)
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right 7 Cols: Live Tap-to-Sync Deck -->
+              <div class="lg:col-span-7 glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-white">2. Tap-to-Sync Live (Press as each line starts)</span>
+                  <button data-action="undo-stamp" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-fae">
+                    ↶ Undo Last Stamp
+                  </button>
+                </div>
+
+                <button data-action="stamp-line" class="w-full py-3.5 px-4 rounded-2xl theme-grad-tri text-white font-extrabold text-sm shadow-lg active:scale-[0.98] transition-transform border border-white/25 flex items-center justify-center gap-2">
+                  <span class="pointer-events-none">⏱️ Stamp Next Line Now</span>
+                  <span id="nextLinePreviewBadge" class="px-2 py-0.5 rounded-md bg-obsidian/70 text-[11px] font-normal truncate max-w-[180px] pointer-events-none">Line 1</span>
+                </button>
+
+                <div id="studioLinesList" class="space-y-1.5 max-h-72 overflow-y-auto pr-1"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- PERSISTENT BOTTOM MINI-PLAYER BAR -->
+      <footer class="glass-panel rounded-[20px] px-3.5 py-2 flex items-center justify-between gap-3 shrink-0">
+        <div data-action="switch-tab" data-tab="player" class="flex items-center gap-3 min-w-0 cursor-pointer flex-1">
+          <img id="miniCoverImg" alt="Cover" class="w-10 h-10 rounded-xl object-cover border border-white/20 shrink-0 pointer-events-none" />
+          <div class="min-w-0 pointer-events-none">
+            <div id="miniTitle" class="text-xs sm:text-sm font-bold text-white truncate">Nocturne in Blood &amp; Opal</div>
+            <div id="miniArtist" class="text-[11px] text-white/60 truncate">Tap to open vinyl deck</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button data-action="prev-track" class="p-2 rounded-xl hover:bg-white/10 text-white/80">
+            <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/></svg>
+          </button>
+          <button data-action="toggle-play" class="w-10 h-10 rounded-xl theme-grad-duo text-white flex items-center justify-center shadow-md border border-white/20">
+            <span id="miniPlayIcon" class="text-sm font-bold pointer-events-none">▶</span>
+          </button>
+          <button data-action="next-track" class="p-2 rounded-xl hover:bg-white/10 text-white/80">
+            <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/></svg>
+          </button>
+        </div>
+      </footer>
+
+      <!-- MOBILE BOTTOM NAVIGATION BAR -->
+      <nav class="md:hidden glass-panel rounded-[20px] px-2 py-1.5 grid grid-cols-4 gap-1 shrink-0" id="mobileNav">
+        <button data-action="switch-tab" data-tab="dashboard" class="nav-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] font-bold bg-white/15 text-fae border border-fae/40">
+          <span class="pointer-events-none">Home</span>
+        </button>
+        <button data-action="switch-tab" data-tab="shelf" class="nav-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] font-semibold text-white/65">
+          <span class="pointer-events-none">3D Shelf</span>
+        </button>
+        <button data-action="switch-tab" data-tab="player" class="nav-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] font-semibold text-white/65">
+          <span class="pointer-events-none">Turntable</span>
+        </button>
+        <button data-action="switch-tab" data-tab="lyrics" class="nav-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] font-semibold text-white/65">
+          <span class="pointer-events-none">Sync Lyrics</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ANIMATED 2-PAGE OPEN BOOK SPREAD MODAL                    -->
+  <!-- ========================================================= -->
+  <div id="bookSpreadModal" class="hidden fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-panel rounded-[28px] w-full max-w-3xl max-h-[90dvh] overflow-y-auto p-5 sm:p-7 border border-white/20 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <span class="text-xs uppercase tracking-widest text-fae font-bold">Open Book Edition</span>
+        <button data-action="close-book-modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-bold">✕</button>
+      </div>
+
+      <!-- 2-Page Book Spread -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- LEFT PAGE: Cover Art & Spine Color Customizer -->
+        <div class="glass-card rounded-[22px] p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div class="flex items-center gap-3.5">
+            <img id="bookModalCover" alt="Book Cover" class="w-20 h-20 rounded-2xl object-cover border-2 border-fae/60 shrink-0 shadow-lg" />
+            <div class="min-w-0 flex-1 space-y-2">
+              <div>
+                <label for="bookModalTitleInput" class="text-[10px] uppercase tracking-wider text-white/55 block">Book / Song Title</label>
+                <input type="text" id="bookModalTitleInput" style="background-color: var(--input-surface); color: var(--text-main);" class="w-full px-2.5 py-1.5 rounded-lg border border-fae/30 text-xs font-bold" />
+              </div>
+              <div>
+                <label for="bookModalArtistInput" class="text-[10px] uppercase tracking-wider text-white/55 block">Artist / Edition</label>
+                <input type="text" id="bookModalArtistInput" style="background-color: var(--input-surface); color: var(--text-main);" class="w-full px-2.5 py-1.5 rounded-lg border border-fae/30 text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-1 border-t border-white/10">
+            <div class="text-xs font-bold text-white">Customize 3D Book Spine</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-obsidian/70 border border-white/10 text-xs">
+                <span>Spine Color</span>
+                <input type="color" id="spineColorPicker" value="#6B0733" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
+              </label>
+              <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-obsidian/70 border border-white/10 text-xs">
+                <span>Text Color</span>
+                <input type="color" id="spineTextColorPicker" value="#F9F2F7" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="text-[11px] text-white/55">Vibe Swatches:</span>
+              <button data-action="spine-preset" data-bg="#6B0733" data-text="#F9F2F7" class="w-6 h-6 rounded-full bg-[#6B0733] border border-white/40" title="Thorn & Blood"></button>
+              <button data-action="spine-preset" data-bg="#A30E2B" data-text="#DFBBCA" class="w-6 h-6 rounded-full bg-[#A30E2B] border border-white/40" title="Vampire Velvet"></button>
+              <button data-action="spine-preset" data-bg="#8D13B3" data-text="#D94DDB" class="w-6 h-6 rounded-full bg-[#8D13B3] border border-white/40" title="Neon Jellyfish"></button>
+              <button data-action="spine-preset" data-bg="#7A1120" data-text="#D96B27" class="w-6 h-6 rounded-full bg-[#7A1120] border border-white/40" title="Obsidian Ember"></button>
+              <button data-action="spine-preset" data-bg="#1B7A8C" data-text="#C96A8B" class="w-6 h-6 rounded-full bg-[#1B7A8C] border border-white/40" title="Midnight Siren"></button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button data-action="save-book-style" class="flex-1 py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white border border-white/15">
+              Save Book Style
+            </button>
+            <button data-action="play-book-modal" class="flex-1 py-2.5 px-3 rounded-xl theme-grad-duo text-xs font-extrabold text-white shadow-lg">
+              ▶ Play on Turntable
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT PAGE: Scrollable Lyrics Preview & Actions -->
+        <div class="glass-card rounded-[22px] p-4 sm:p-5 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-fae uppercase tracking-wider">Page II • Lyrics</span>
+            <button data-action="edit-book-lyrics" class="text-xs font-semibold text-white underline hover:text-fae">
+              Open Sync Studio
+            </button>
+          </div>
+
+          <div id="bookModalLyricsPreview" class="flex-1 max-h-56 overflow-y-auto rounded-xl bg-obsidian/70 border border-white/10 p-3.5 text-xs text-white/85 space-y-2 leading-relaxed font-serif"></div>
+
+          <div class="flex items-center justify-between pt-1">
+            <button data-action="change-book-cover" class="text-xs text-white/70 hover:text-white underline">
+              Change Cover Art
+            </button>
+            <button id="deleteBookBtn" data-action="delete-book" class="text-xs text-red-400 hover:text-red-300 font-semibold">
+              Remove Book
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIBES / THEMES SWITCHER MODAL                             -->
+  <!-- ========================================================= -->
+  <div id="vibeSelectorModal" class="hidden fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-panel rounded-[28px] w-full max-w-2xl max-h-[88dvh] overflow-y-auto p-5 sm:p-6 border border-white/20 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <div class="text-[11px] uppercase tracking-widest text-fae font-bold">Atmosphere &amp; Palettes</div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white">Choose Your Glassmorphic Vibe</h3>
+        </div>
+        <button data-action="close-vibes" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-bold">✕</button>
+      </div>
+
+      <p class="text-xs text-white/70">
+        Same frosted glass layout and multi-stop gradient blending — switch the color mood anytime:
+      </p>
+
+      <div id="vibeCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FULL-SCREEN TRANSLUCENT LYRICS OVERLAY                    -->
+  <!-- ========================================================= -->
+  <div id="fullLyricsOverlay" class="hidden fixed inset-0 z-50 bg-obsidian/90 backdrop-blur-2xl flex flex-col justify-between p-5 sm:p-8">
+    <div id="fullLyricsBgCover" class="absolute inset-0 bg-cover bg-center opacity-25 blur-2xl pointer-events-none"></div>
+    <div class="relative z-10 flex items-center justify-between">
+      <div>
+        <div id="fullLyricsTitle" class="text-base sm:text-lg font-extrabold text-white">Track Title</div>
+        <div id="fullLyricsArtist" class="text-xs text-fae">Artist</div>
+      </div>
+      <button data-action="toggle-full-lyrics" class="px-4 py-2 rounded-2xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white border border-white/20">
+        Close ✕
+      </button>
+    </div>
+
+    <div id="fullLyricsScrollBox" class="lyrics-scroll-box relative z-10 my-auto max-h-[68dvh] overflow-y-auto text-center space-y-5 px-4 py-12"></div>
+
+    <div class="relative z-10 flex items-center justify-center gap-4">
+      <button data-action="toggle-play" class="px-6 py-3 rounded-2xl theme-grad-duo text-white font-bold text-sm shadow-xl">
+        Play / Pause
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- INSTALL TO HOME SCREEN MODAL                              -->
+  <!-- ========================================================= -->
+  <div id="installHelpModal" class="hidden fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel rounded-[26px] w-full max-w-md p-5 sm:p-6 border border-white/20 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Install on Phone / Tablet</h3>
+        <button data-action="close-install" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-bold">✕</button>
+      </div>
+      <ol class="text-xs text-white/80 space-y-2 list-decimal pl-4 leading-relaxed">
+        <li>Save this HTML file on your Android phone or Motorola Pad 60 and open it in <strong>Google Chrome</strong>.</li>
+        <li>Tap Chrome's <strong>three-dots (⋮)</strong> menu in the top-right corner.</li>
+        <li>Select <strong>Add to Home screen</strong> (or <strong>Install app</strong>) to launch full-screen offline anytime.</li>
+      </ol>
+      <button data-action="close-install" class="w-full py-2.5 rounded-xl theme-grad-duo text-white text-xs font-bold">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-24 md:bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-obsidian/90 border border-fae/60 text-xs font-semibold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Saved!
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CURATED GLASSMORPHIC VIBES / THEMES CATALOG
+      // =========================================================================
+      const VIBES_CATALOG = [
+        {
+          id: 'thorn-blood',
+          tag: 'Vibe 1 • Original',
+          name: 'Thorn & Blood',
+          subtitle: 'Thorn Crown, Blood Bargain, Opal & Fae Fruit',
+          swatches: ['#2D1036', '#6B0733', '#6850AD', '#D97352'],
+          vars: {
+            '--thorn': '#2D1036',
+            '--obsidian': '#17081C',
+            '--blood': '#6B0733',
+            '--opal': '#6850AD',
+            '--fae': '#D97352',
+            '--text-main': '#F9F2F7',
+            '--input-surface': '#120617',
+            '--input-surface-elevated': '#1D0924',
+            '--glass-bg': 'rgba(45, 16, 54, 0.44)',
+            '--glass-card': 'rgba(23, 8, 28, 0.58)',
+            '--glass-border': 'rgba(255, 255, 255, 0.14)',
+            '--orb-1': 'rgba(107, 7, 51, 0.65)',
+            '--orb-2': 'rgba(104, 80, 173, 0.42)',
+            '--orb-3': 'rgba(217, 115, 82, 0.30)',
+            '--bg-grad-start': '#17081C',
+            '--bg-grad-mid': '#2D1036',
+            '--bg-grad-end': '#1A071E',
+            '--hero-grad': 'linear-gradient(125deg, #6B0733 0%, #4E1C5E 48%, #6850AD 78%, #D97352 100%)',
+            '--btn-grad': 'linear-gradient(135deg, #6B0733, #6850AD, #D97352)',
+            '--btn-grad-short': 'linear-gradient(135deg, #6B0733, #D97352)',
+            '--btn-grad-cool': 'linear-gradient(135deg, #6B0733, #6850AD)',
+            '--glow-accent': 'rgba(217, 115, 82, 0.85)',
+            '--glow-secondary': 'rgba(104, 80, 173, 0.60)'
+          }
+        },
+        {
+          id: 'vampire-velvet',
+          tag: 'Vibe 2',
+          name: 'Vampire Velvet',
+          subtitle: 'Vampire Black, Wine Red, Twilight & Pink Lavender',
+          swatches: ['#0E0204', '#A30E2B', '#774972', '#7C5D72', '#DFBBCA'],
+          vars: {
+            '--thorn': '#2A0B14',
+            '--obsidian': '#0E0204',
+            '--blood': '#A30E2B',
+            '--opal': '#774972',
+            '--fae': '#DFBBCA',
+            '--text-main': '#FDF6F9',
+            '--input-surface': '#140307',
+            '--input-surface-elevated': '#22060D',
+            '--glass-bg': 'rgba(42, 11, 20, 0.48)',
+            '--glass-card': 'rgba(14, 2, 4, 0.62)',
+            '--glass-border': 'rgba(223, 187, 202, 0.16)',
+            '--orb-1': 'rgba(163, 14, 43, 0.62)',
+            '--orb-2': 'rgba(119, 73, 114, 0.45)',
+            '--orb-3': 'rgba(223, 187, 202, 0.28)',
+            '--bg-grad-start': '#0E0204',
+            '--bg-grad-mid': '#240710',
+            '--bg-grad-end': '#140409',
+            '--hero-grad': 'linear-gradient(125deg, #A30E2B 0%, #774972 52%, #7C5D72 78%, #DFBBCA 100%)',
+            '--btn-grad': 'linear-gradient(135deg, #A30E2B, #774972, #DFBBCA)',
+            '--btn-grad-short': 'linear-gradient(135deg, #A30E2B, #DFBBCA)',
+            '--btn-grad-cool': 'linear-gradient(135deg, #A30E2B, #774972)',
+            '--glow-accent': 'rgba(223, 187, 202, 0.85)',
+            '--glow-secondary': 'rgba(163, 14, 43, 0.65)'
+          }
+        },
+        {
+          id: 'neon-jellyfish',
+          tag: 'Vibe 3',
+          name: 'Neon Jellyfish',
+          subtitle: 'Insomnia, Orbital Kingdom, Strawberry Mix & Pink Purple',
+          swatches: ['#05012D', '#1E0685', '#8E0420', '#8D13B3', '#E62662', '#D94DDB'],
+          vars: {
+            '--thorn': '#1E0685',
+            '--obsidian': '#05012D',
+            '--blood': '#8E0420',
+            '--opal': '#8D13B3',
+            '--fae': '#E62662',
+            '--text-main': '#FBF4FF',
+            '--input-surface': '#070224',
+            '--input-surface-elevated': '#100442',
+            '--glass-bg': 'rgba(30, 6, 133, 0.36)',
+            '--glass-card': 'rgba(5, 1, 45, 0.58)',
+            '--glass-border': 'rgba(217, 77, 219, 0.22)',
+            '--orb-1': 'rgba(230, 38, 98, 0.58)',
+            '--orb-2': 'rgba(141, 19, 179, 0.52)',
+            '--orb-3': 'rgba(217, 77, 219, 0.35)',
+            '--bg-grad-start': '#05012D',
+            '--bg-grad-mid': '#1E0685',
+            '--bg-grad-end': '#0B023B',
+            '--hero-grad': 'linear-gradient(125deg, #8E0420 0%, #E62662 42%, #8D13B3 74%, #D94DDB 100%)',
+            '--btn-grad': 'linear-gradient(135deg, #E62662, #8D13B3, #D94DDB)',
+            '--btn-grad-short': 'linear-gradient(135deg, #8E0420, #E62662)',
+            '--btn-grad-cool': 'linear-gradient(135deg, #1E0685, #8D13B3)',
+            '--glow-accent': 'rgba(230, 38, 98, 0.90)',
+            '--glow-secondary': 'rgba(217, 77, 219, 0.70)'
+          }
+        },
+        {
+          id: 'obsidian-ember',
+          tag: 'Vibe 4',
+          name: 'Obsidian Ember',
+          subtitle: 'Obsidian, Deep Crimson, Smoky Plum & Molten Amber',
+          swatches: ['#0D0608', '#7A1120', '#4A2545', '#D96B27'],
+          vars: {
+            '--thorn': '#4A2545',
+            '--obsidian': '#0D0608',
+            '--blood': '#7A1120',
+            '--opal': '#4A2545',
+            '--fae': '#D96B27',
+            '--text-main': '#FDF5F0',
+            '--input-surface': '#12070B',
+            '--input-surface-elevated': '#210C14',
+            '--glass-bg': 'rgba(74, 37, 69, 0.42)',
+            '--glass-card': 'rgba(13, 6, 8, 0.60)',
+            '--glass-border': 'rgba(217, 107, 39, 0.18)',
+            '--orb-1': 'rgba(122, 17, 32, 0.66)',
+            '--orb-2': 'rgba(74, 37, 69, 0.48)',
+            '--orb-3': 'rgba(217, 107, 39, 0.34)',
+            '--bg-grad-start': '#0D0608',
+            '--bg-grad-mid': '#291122',
+            '--bg-grad-end': '#14080C',
+            '--hero-grad': 'linear-gradient(125deg, #7A1120 0%, #4A2545 52%, #D96B27 100%)',
+            '--btn-grad': 'linear-gradient(135deg, #7A1120, #4A2545, #D96B27)',
+            '--btn-grad-short': 'linear-gradient(135deg, #7A1120, #D96B27)',
+            '--btn-grad-cool': 'linear-gradient(135deg, #7A1120, #4A2545)',
+            '--glow-accent': 'rgba(217, 107, 39, 0.88)',
+            '--glow-secondary': 'rgba(122, 17, 32, 0.65)'
+          }
+        },
+        {
+          id: 'midnight-siren',
+          tag: 'Vibe 5',
+          name: 'Midnight Siren',
+          subtitle: 'Abyssal Navy, Deep Merlot, Electric Teal & Moonlit Rose',
+          swatches: ['#070B1E', '#5C0E2B', '#1B7A8C', '#C96A8B'],
+          vars: {
+            '--thorn': '#121B3A',
+            '--obsidian': '#070B1E',
+            '--blood': '#5C0E2B',
+            '--opal': '#1B7A8C',
+            '--fae': '#C96A8B',
+            '--text-main': '#F3F8FC',
+            '--input-surface': '#090F26',
+            '--input-surface-elevated': '#101A3E',
+            '--glass-bg': 'rgba(18, 27, 58, 0.46)',
+            '--glass-card': 'rgba(7, 11, 30, 0.60)',
+            '--glass-border': 'rgba(201, 106, 139, 0.18)',
+            '--orb-1': 'rgba(92, 14, 43, 0.64)',
+            '--orb-2': 'rgba(27, 122, 140, 0.46)',
+            '--orb-3': 'rgba(201, 106, 139, 0.32)',
+            '--bg-grad-start': '#070B1E',
+            '--bg-grad-mid': '#121B3A',
+            '--bg-grad-end': '#0A0F26',
+            '--hero-grad': 'linear-gradient(125deg, #5C0E2B 0%, #1B7A8C 55%, #C96A8B 100%)',
+            '--btn-grad': 'linear-gradient(135deg, #5C0E2B, #1B7A8C, #C96A8B)',
+            '--btn-grad-short': 'linear-gradient(135deg, #5C0E2B, #C96A8B)',
+            '--btn-grad-cool': 'linear-gradient(135deg, #5C0E2B, #1B7A8C)',
+            '--glow-accent': 'rgba(201, 106, 139, 0.85)',
+            '--glow-secondary': 'rgba(27, 122, 140, 0.65)'
+          }
+        }
+      ];
+
+      let activeVibeId = 'thorn-blood';
+      try {
+        activeVibeId = localStorage.getItem('thornAndBloodVibeId') || 'thorn-blood';
+      } catch (e) {}
+
+      // =========================================================================
+      // 2. INDEXEDDB PERSISTENCE LAYER
+      // =========================================================================
+      const DB_NAME = 'ThornAndBloodMusicDB_v2';
+      const DB_VERSION = 1;
+      let dbInstance = null;
+
+      function openDatabase() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+          if (dbInstance) return resolve(dbInstance);
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('tracks')) {
+              db.createObjectStore('tracks', { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains('settings')) {
+              db.createObjectStore('settings', { keyPath: 'key' });
+            }
+          };
+          req.onsuccess = (e) => {
+            dbInstance = e.target.result;
+            resolve(dbInstance);
+          };
+          req.onerror = (e) => reject(e.target.error);
+        });
+      }
+
+      async function dbGetAllTracks() {
+        try {
+          const db = await openDatabase();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction('tracks', 'readonly');
+            const req = tx.objectStore('tracks').getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (e) {
+          return [];
+        }
+      }
+
+      async function dbSaveTrack(trackObj) {
+        try {
+          const db = await openDatabase();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction('tracks', 'readwrite');
+            tx.objectStore('tracks').put(trackObj);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {}
+      }
+
+      async function dbDeleteTrack(id) {
+        try {
+          const db = await openDatabase();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction('tracks', 'readwrite');
+            tx.objectStore('tracks').delete(id);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {}
+      }
+
+      async function dbGetSetting(key) {
+        try {
+          const db = await openDatabase();
+          return await new Promise((resolve) => {
+            const tx = db.transaction('settings', 'readonly');
+            const req = tx.objectStore('settings').get(key);
+            req.onsuccess = () => resolve(req.result ? req.result.value : null);
+            req.onerror = () => resolve(null);
+          });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function dbSetSetting(key, value) {
+        try {
+          const db = await openDatabase();
+          await new Promise((resolve) => {
+            const tx = db.transaction('settings', 'readwrite');
+            tx.objectStore('settings').put({ key, value });
+            tx.oncomplete = () => resolve();
+          });
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // 3. DEMO COVER & SYNTH AUDIO GENERATORS
+      // =========================================================================
+      function generateDefaultCoverDataUrl(seedColor1 = '#6B0733', seedColor2 = '#D97352') {
+        const canvas = document.createElement('canvas');
+        canvas.width = 400;
+        canvas.height = 400;
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 400, 400);
+        grad.addColorStop(0, '#2D1036');
+        grad.addColorStop(0.5, seedColor1);
+        grad.addColorStop(1, seedColor2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 400, 400);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(200, 200, 130, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(200, 200, 82, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+        ctx.beginPath();
+        ctx.moveTo(200, 145);
+        ctx.lineTo(216, 184);
+        ctx.lineTo(255, 200);
+        ctx.lineTo(216, 216);
+        ctx.lineTo(200, 255);
+        ctx.lineTo(184, 216);
+        ctx.lineTo(145, 200);
+        ctx.lineTo(184, 184);
+        ctx.closePath();
+        ctx.fill();
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function createAmbientSynthWavBlob(variant = 0) {
+        const sampleRate = 22050;
+        const durationSec = 26;
+        const numSamples = sampleRate * durationSec;
+        const buffer = new ArrayBuffer(44 + numSamples * 2);
+        const view = new DataView(buffer);
+
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + numSamples * 2, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, numSamples * 2, true);
+
+        const chordsA = [
+          [130.81, 155.56, 196.00, 233.08, 293.66],
+          [103.83, 155.56, 196.00, 246.94],
+          [87.31,  130.81, 174.61, 207.65, 261.63],
+          [98.00,  146.83, 185.00, 233.08]
+        ];
+        const chordsB = [
+          [110.00, 130.81, 164.81, 196.00, 246.94],
+          [87.31,  130.81, 164.81, 220.00],
+          [98.00,  146.83, 196.00, 246.94],
+          [82.41,  123.47, 164.81, 196.00]
+        ];
+        const chords = variant === 0 ? chordsA : chordsB;
+
+        for (let i = 0; i < numSamples; i++) {
+          const t = i / sampleRate;
+          const chordIdx = Math.floor(t / 6.5) % chords.length;
+          const chord = chords[chordIdx];
+          let sample = 0;
+          for (let c = 0; c < chord.length; c++) {
+            const detune = 1 + (c % 2 === 0 ? 0.002 : -0.002);
+            sample += Math.sin(2 * Math.PI * chord[c] * detune * t) * (0.14 / chord.length);
+          }
+          const bellEnv = Math.exp(-((t % 3.25) * 1.6));
+          sample += Math.sin(2 * Math.PI * chord[chord.length - 1] * 2 * t) * 0.04 * bellEnv;
+
+          const fadeIn = Math.min(1, t / 1.2);
+          const fadeOut = Math.min(1, (durationSec - t) / 1.8);
+          sample *= fadeIn * fadeOut;
+
+          const clamped = Math.max(-1, Math.min(1, sample));
+          view.setInt16(44 + i * 2, clamped * 32767, true);
+        }
+
+        return new Blob([buffer], { type: 'audio/wav' });
+      }
+
+      // =========================================================================
+      // 4. APPLICATION STATE & WEB AUDIO ENGINE
+      // =========================================================================
+      let tracks = [];
+      let currentTrackIndex = 0;
+      let currentAudioUrl = null;
+      let isPlaying = false;
+      let playbackSpeed = 1.0;
+      let deepSlowedPitch = true;
+      let listenedSeconds = 0;
+      let searchQuery = '';
+      let modalTrackId = null;
+      let pendingCoverTarget = 'current';
+
+      let vinylAngle = 0;
+      let isScrubbingVinyl = false;
+      let lastPointerAngle = 0;
+
+      let studioLines = [];
+      let lastManualLyricsScrollAt = 0;
+
+      const audioEl = document.getElementById('audioElement');
+      let webAudioCtx = null;
+      let webAudioSource = null;
+
+      function ensureWebAudioGraph() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!webAudioCtx) {
+            webAudioCtx = new AudioCtx();
+          }
+          if (webAudioCtx.state === 'suspended') {
+            webAudioCtx.resume().catch(() => {});
+          }
+          if (!webAudioSource) {
+            webAudioSource = webAudioCtx.createMediaElementSource(audioEl);
+            webAudioSource.connect(webAudioCtx.destination);
+          }
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // 5. THEME / VIBE SWITCHING
+      // =========================================================================
+      function applyVibe(vibeId, notify = false) {
+        const vibe = VIBES_CATALOG.find(v => v.id === vibeId) || VIBES_CATALOG[0];
+        activeVibeId = vibe.id;
+        try {
+          localStorage.setItem('thornAndBloodVibeId', vibe.id);
+        } catch (e) {}
+
+        const root = document.documentElement;
+        Object.entries(vibe.vars).forEach(([prop, val]) => {
+          root.style.setProperty(prop, val);
+        });
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', vibe.vars['--thorn']);
+
+        const subEl = document.getElementById('activeVibeSubtitle');
+        if (subEl) subEl.textContent = vibe.name;
+
+        dbSetSetting('activeVibeId', vibe.id);
+        renderVibeSelectors();
+        if (notify) showToast(`Switched to ${vibe.name}`);
+      }
+
+      function renderVibeSelectors() {
+        const headerPills = document.getElementById('headerVibePills');
+        if (headerPills) {
+          headerPills.innerHTML = VIBES_CATALOG.map(v => {
+            const isSelected = v.id === activeVibeId;
+            return `
+              <button data-action="apply-vibe" data-vibe="${v.id}"
+                      class="px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all flex items-center gap-1.5 ${isSelected ? 'bg-white/20 text-white border border-white/30 shadow-sm' : 'text-white/60 hover:text-white hover:bg-white/10'}">
+                <span class="w-2 h-2 rounded-full shrink-0 pointer-events-none" style="background:${v.swatches[v.swatches.length - 1]};"></span>
+                <span class="pointer-events-none">${escapeHtml(v.name)}</span>
+              </button>
+            `;
+          }).join('');
+        }
+
+        const grid = document.getElementById('vibeCardsGrid');
+        if (grid) {
+          grid.innerHTML = VIBES_CATALOG.map(v => {
+            const isSelected = v.id === activeVibeId;
+            const swatchDots = v.swatches
+              .map(hex => `<span class="w-4 h-4 rounded-full border border-white/35 shadow-sm" style="background:${hex};"></span>`)
+              .join('');
+            return `
+              <div data-action="apply-vibe-close" data-vibe="${v.id}"
+                   class="cursor-pointer glass-card rounded-2xl p-4 space-y-2.5 border transition-all ${isSelected ? 'border-fae bg-white/15 ring-2 ring-fae/50' : 'border-white/10 hover:border-white/30'}">
+                <div class="flex items-center justify-between pointer-events-none">
+                  <span class="text-[10px] uppercase tracking-wider font-bold text-fae">${escapeHtml(v.tag)}</span>
+                  ${isSelected ? '<span class="px-2 py-0.5 rounded-full bg-fae text-obsidian text-[10px] font-extrabold">Active</span>' : ''}
+                </div>
+                <div class="text-sm font-extrabold text-white pointer-events-none">${escapeHtml(v.name)}</div>
+                <div class="text-[11px] text-white/65 line-clamp-1 pointer-events-none">${escapeHtml(v.subtitle)}</div>
+                <div class="h-3 w-full rounded-full overflow-hidden border border-white/20 pointer-events-none" style="background:${v.vars['--hero-grad']};"></div>
+                <div class="flex items-center gap-1.5 pt-0.5 pointer-events-none">${swatchDots}</div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // =========================================================================
+      // 6. TIMESTAMP HELPERS
+      // =========================================================================
+      function formatMMSS(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '00:00';
+        const total = Math.floor(sec);
+        const mins = Math.floor(total / 60);
+        const secs = total % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      function formatMMSScc(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '00:00.00';
+        const mins = Math.floor(sec / 60);
+        const rem = sec % 60;
+        const secs = Math.floor(rem);
+        const centis = Math.floor((rem - secs) * 100);
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${String(centis).padStart(2, '0')}`;
+      }
+
+      function parseStrictTimestampToSeconds(rawTag, maxDuration) {
+        const cleaned = rawTag.replace(/[\[\]]/g, '').trim();
+        const parts = cleaned.split(':');
+        let seconds = 0;
+        if (parts.length === 2) {
+          const mins = parseInt(parts[0], 10) || 0;
+          const secs = parseFloat(parts[1]) || 0;
+          seconds = mins * 60 + secs;
+        } else if (parts.length === 1) {
+          seconds = parseFloat(parts[0]) || 0;
+        }
+        const upperBound = Number.isFinite(maxDuration) && maxDuration > 0 ? maxDuration : 3600;
+        return Math.max(0, Math.min(seconds, upperBound));
+      }
+
+      // =========================================================================
+      // 7. AUDIO PLAYBACK, TEMPO & VINYL SCRUBBING
+      // =========================================================================
+      function getCurrentTrack() {
+        return tracks[currentTrackIndex] || tracks[0];
+      }
+
+      function applyAudioTempoSettings() {
+        audioEl.playbackRate = playbackSpeed;
+        if ('preservesPitch' in audioEl) audioEl.preservesPitch = !deepSlowedPitch;
+        if ('webkitPreservesPitch' in audioEl) audioEl.webkitPreservesPitch = !deepSlowedPitch;
+      }
+
+      function loadTrackByIndex(index, autoPlay = true) {
+        if (!tracks.length) return;
+        currentTrackIndex = (index + tracks.length) % tracks.length;
+        const track = getCurrentTrack();
+
+        if (currentAudioUrl) {
+          URL.revokeObjectURL(currentAudioUrl);
+        }
+        currentAudioUrl = URL.createObjectURL(track.audioBlob);
+        audioEl.src = currentAudioUrl;
+        applyAudioTempoSettings();
+
+        studioLines = Array.isArray(track.lyrics)
+          ? track.lyrics.map(l => ({ time: Number(l.time) || 0, text: l.text }))
+          : [];
+
+        updateTrackMetadataUI();
+        renderStudioLines();
+
+        if (autoPlay) {
+          ensureWebAudioGraph();
+          audioEl.play().then(() => setPlayingState(true)).catch(() => setPlayingState(false));
+        } else {
+          setPlayingState(false);
+        }
+      }
+
+      function setPlayingState(playing) {
+        isPlaying = playing;
+        const playSym = playing ? '❚❚' : '▶';
+        document.getElementById('heroPlayIcon').textContent = playSym;
+        document.getElementById('heroPlayLabel').textContent = playing ? 'Pause' : 'Play Now';
+        document.getElementById('mainPlayIcon').textContent = playSym;
+        document.getElementById('miniPlayIcon').textContent = playSym;
+
+        const tonearm = document.getElementById('tonearmSvg');
+        const led = document.getElementById('turntableLed');
+        const vis = document.getElementById('visualizerBars');
+
+        if (playing) {
+          tonearm.classList.remove('paused');
+          tonearm.classList.add('playing');
+          led.classList.remove('bg-white/30');
+          led.classList.add('bg-fae');
+          vis.classList.remove('eq-paused');
+        } else {
+          tonearm.classList.remove('playing');
+          tonearm.classList.add('paused');
+          led.classList.add('bg-white/30');
+          led.classList.remove('bg-fae');
+          vis.classList.add('eq-paused');
+        }
+      }
+
+      function togglePlayPause() {
+        ensureWebAudioGraph();
+        if (!audioEl.src && tracks.length) {
+          loadTrackByIndex(0, true);
+          return;
+        }
+        if (audioEl.paused) {
+          applyAudioTempoSettings();
+          audioEl.play().then(() => setPlayingState(true)).catch(() => showToast('Tap screen to enable audio'));
+        } else {
+          audioEl.pause();
+          setPlayingState(false);
+        }
+      }
+
+      function playNextTrack() {
+        loadTrackByIndex(currentTrackIndex + 1, true);
+        renderAllViews();
+      }
+
+      function playPrevTrack() {
+        if (audioEl.currentTime > 3) {
+          audioEl.currentTime = 0;
+          return;
+        }
+        loadTrackByIndex(currentTrackIndex - 1, true);
+        renderAllViews();
+      }
+
+      function skipSeconds(delta) {
+        if (!Number.isFinite(audioEl.duration)) return;
+        audioEl.currentTime = Math.max(0, Math.min(audioEl.duration, audioEl.currentTime + delta));
+      }
+
+      function setPlaybackSpeed(speed) {
+        playbackSpeed = speed;
+        applyAudioTempoSettings();
+        document.getElementById('speedBadge').textContent = `${speed.toFixed(2)}x ${speed < 1 ? 'Slowed' : speed > 1 ? 'Sped' : 'Normal'}`;
+        document.querySelectorAll('.speed-pill').forEach(btn => {
+          const s = parseFloat(btn.dataset.speed);
+          if (Math.abs(s - speed) < 0.01) {
+            btn.className = 'speed-pill py-1.5 rounded-xl text-xs font-semibold bg-fae/30 border border-fae text-white';
+          } else {
+            btn.className = 'speed-pill py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 text-white/75';
+          }
+        });
+        showToast(`Tempo set to ${speed}x`);
+      }
+
+      function toggleDeepSlowedPitch() {
+        deepSlowedPitch = !deepSlowedPitch;
+        applyAudioTempoSettings();
+        const btn = document.getElementById('reverbPitchBtn');
+        if (btn) {
+          btn.textContent = `Deep Slowed Pitch: ${deepSlowedPitch ? 'ON' : 'OFF'}`;
+          btn.className = deepSlowedPitch
+            ? 'px-2 py-0.5 rounded-lg text-[10px] font-bold bg-fae/25 border border-fae/50 text-fae'
+            : 'px-2 py-0.5 rounded-lg text-[10px] font-bold bg-white/10 border border-white/15 text-white/60';
+        }
+        showToast(deepSlowedPitch ? 'Authentic deep slowed pitch ON' : 'Pitch preservation ON');
+      }
+
+      audioEl.addEventListener('timeupdate', () => {
+        const cur = audioEl.currentTime || 0;
+        const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+        document.getElementById('currentTimeLabel').textContent = formatMMSS(cur);
+        document.getElementById('durationTimeLabel').textContent = formatMMSS(dur);
+        document.getElementById('studioLiveClock').textContent = formatMMSScc(cur);
+
+        if (dur > 0 && !isScrubbingVinyl) {
+          document.getElementById('seekSlider').value = (cur / dur) * 100;
+        }
+        updateActiveLyricsHighlight(cur);
+      });
+
+      audioEl.addEventListener('ended', () => {
+        playNextTrack();
+      });
+
+      setInterval(() => {
+        if (isPlaying) {
+          listenedSeconds += 1;
+          document.getElementById('statListenTime').textContent = `${Math.floor(listenedSeconds / 60)}m`;
+        }
+      }, 1000);
+
+      document.getElementById('seekSlider').addEventListener('input', (e) => {
+        const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+        if (dur > 0) {
+          audioEl.currentTime = (parseFloat(e.target.value) / 100) * dur;
+        }
+      });
+
+      // Vinyl Platter Rotation & Touch/Mouse Scrubbing
+      function startVinylAnimationLoop() {
+        const platter = document.getElementById('vinylPlatter');
+        let lastTs = performance.now();
+
+        function tick(now) {
+          const dt = (now - lastTs) / 1000;
+          lastTs = now;
+          if (isPlaying && !isScrubbingVinyl) {
+            vinylAngle = (vinylAngle + dt * 95 * playbackSpeed) % 360;
+            platter.style.transform = `rotate(${vinylAngle}deg)`;
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      (function bindVinylScrubbing() {
+        const platter = document.getElementById('vinylPlatter');
+        function getPointerAngle(clientX, clientY) {
+          const rect = platter.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          return Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI);
+        }
+
+        platter.addEventListener('pointerdown', (e) => {
+          isScrubbingVinyl = true;
+          platter.setPointerCapture(e.pointerId);
+          lastPointerAngle = getPointerAngle(e.clientX, e.clientY);
+        });
+
+        platter.addEventListener('pointermove', (e) => {
+          if (!isScrubbingVinyl) return;
+          const angle = getPointerAngle(e.clientX, e.clientY);
+          let delta = angle - lastPointerAngle;
+          if (delta > 180) delta -= 360;
+          if (delta < -180) delta += 360;
+          lastPointerAngle = angle;
+
+          vinylAngle = (vinylAngle + delta) % 360;
+          platter.style.transform = `rotate(${vinylAngle}deg)`;
+
+          if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+            const seekDelta = (delta / 360) * 12;
+            audioEl.currentTime = Math.max(0, Math.min(audioEl.duration, audioEl.currentTime + seekDelta));
+          }
+        });
+
+        const endScrub = () => { isScrubbingVinyl = false; };
+        platter.addEventListener('pointerup', endScrub);
+        platter.addEventListener('pointercancel', endScrub);
+      })();
+
+      // =========================================================================
+      // 8. LYRICS SYNC STUDIO & TOP-ALIGNED SCROLL DISPLAY
+      // =========================================================================
+      function loadLinesIntoStudio() {
+        const raw = document.getElementById('rawLyricsTextarea').value.trim();
+        if (!raw) {
+          showToast('Paste some lyrics first');
+          return;
+        }
+        const maxDur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 3600;
+        const rawLines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+        studioLines = rawLines.map(line => {
+          const match = line.match(/^\[(\d{1,2}:\d{2}(?:\.\d{1,3})?)\]\s*(.*)$/);
+          if (match) {
+            return {
+              time: parseStrictTimestampToSeconds(match[1], maxDur),
+              text: match[2] || '♪'
+            };
+          }
+          return { time: null, text: line };
+        });
+
+        renderStudioLines();
+        showToast(`Loaded ${studioLines.length} lines`);
+      }
+
+      function stampCurrentLine() {
+        if (!studioLines.length) {
+          loadLinesIntoStudio();
+          if (!studioLines.length) return;
+        }
+        const maxDur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 3600;
+        const nowTime = Math.max(0, Math.min(audioEl.currentTime || 0, maxDur));
+
+        const targetIdx = studioLines.findIndex(l => l.time === null);
+        if (targetIdx === -1) {
+          showToast('All lines stamped! Tap Save Lyrics');
+          return;
+        }
+        studioLines[targetIdx].time = Number(nowTime.toFixed(2));
+        renderStudioLines();
+      }
+
+      function undoLastStamp() {
+        for (let i = studioLines.length - 1; i >= 0; i--) {
+          if (studioLines[i].time !== null) {
+            studioLines[i].time = null;
+            renderStudioLines();
+            showToast(`Cleared stamp on line ${i + 1}`);
+            return;
+          }
+        }
+      }
+
+      function nudgeLineTime(idx, delta) {
+        const maxDur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 3600;
+        const current = studioLines[idx]?.time ?? 0;
+        studioLines[idx].time = Number(Math.max(0, Math.min(maxDur, current + delta)).toFixed(2));
+        renderStudioLines();
+      }
+
+      function stretchTimestamps(factor) {
+        if (!studioLines.length) loadLinesIntoStudio();
+        const maxDur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 3600;
+        let count = 0;
+        studioLines = studioLines.map(item => {
+          if (item.time !== null) {
+            count++;
+            const stretched = Math.min(maxDur, item.time * factor);
+            return { ...item, time: Number(stretched.toFixed(2)) };
+          }
+          return item;
+        });
+        renderStudioLines();
+        showToast(count ? `Stretched ${count} timestamps cleanly` : 'No stamped lines to stretch yet');
+      }
+
+      function renderStudioLines() {
+        const list = document.getElementById('studioLinesList');
+        const nextIdx = studioLines.findIndex(l => l.time === null);
+        const badge = document.getElementById('nextLinePreviewBadge');
+
+        if (nextIdx !== -1) {
+          badge.textContent = `#${nextIdx + 1}: ${studioLines[nextIdx].text}`;
+        } else if (studioLines.length) {
+          badge.textContent = 'All lines synced ✓';
+        } else {
+          badge.textContent = 'Load lyrics first';
+        }
+
+        if (!studioLines.length) {
+          list.innerHTML = `<div class="text-xs text-white/45 text-center py-8">Paste your lyrics on the left and tap "Load Lines to Sync".</div>`;
+          return;
+        }
+
+        list.innerHTML = studioLines.map((item, idx) => {
+          const isNext = idx === nextIdx;
+          const timeStr = item.time !== null ? formatMMSScc(item.time) : '--:--.--';
+          return `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${isNext ? 'bg-fae/20 border-fae' : 'bg-obsidian/70 border-white/10'}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="font-mono text-[11px] font-bold ${item.time !== null ? 'text-fae' : 'text-white/40'} shrink-0">[${timeStr}]</span>
+                <span class="text-xs text-white truncate">${escapeHtml(item.text)}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button data-action="nudge-line" data-idx="${idx}" data-delta="-0.2" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-mono">-0.2s</button>
+                <button data-action="nudge-line" data-idx="${idx}" data-delta="0.2" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-mono">+0.2s</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function saveSyncedLyrics() {
+        const track = getCurrentTrack();
+        if (!track) return;
+        const maxDur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 3600;
+        const cleanLyrics = studioLines
+          .filter(l => l.text.trim().length > 0)
+          .map((l, i) => ({
+            time: l.time !== null ? Math.min(maxDur, l.time) : Math.min(maxDur, i * 3),
+            text: l.text.trim()
+          }))
+          .sort((a, b) => a.time - b.time);
+
+        track.lyrics = cleanLyrics;
+        await dbSaveTrack(track);
+        updateTrackMetadataUI();
+        renderAllViews();
+        showToast('Synced lyrics saved to book!');
+      }
+
+      ['midLyricsScroll', 'fullLyricsScrollBox'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('scroll', () => {
+            lastManualLyricsScrollAt = Date.now();
+          }, { passive: true });
+        }
+      });
+
+      function updateActiveLyricsHighlight(currentTime) {
+        const track = getCurrentTrack();
+        const lyrics = track?.lyrics || [];
+        if (!lyrics.length) return;
+
+        let activeIdx = -1;
+        for (let i = 0; i < lyrics.length; i++) {
+          if (currentTime >= lyrics[i].time) activeIdx = i;
+          else break;
+        }
+
+        const userRecentlyScrolled = (Date.now() - lastManualLyricsScrollAt) < 2800;
+
+        ['midLyricsScroll', 'fullLyricsScrollBox'].forEach(containerId => {
+          const box = document.getElementById(containerId);
+          if (!box) return;
+          const lines = box.querySelectorAll('.lyric-line');
+          lines.forEach((el, idx) => {
+            if (idx === activeIdx) {
+              el.classList.add('active');
+              el.classList.remove('inactive');
+              if (!userRecentlyScrolled && isPlaying) {
+                const targetScrollTop = el.offsetTop - (box.clientHeight / 2) + (el.clientHeight / 2);
+                box.scrollTo({ top: Math.max(0, targetScrollTop), behavior: 'smooth' });
+              }
+            } else {
+              el.classList.remove('active');
+              el.classList.add('inactive');
+            }
+          });
+        });
+      }
+
+      // =========================================================================
+      // 9. UI RENDERING
+      // =========================================================================
+      function updateTrackMetadataUI() {
+        const track = getCurrentTrack();
+        if (!track) return;
+
+        const cover = track.coverDataUrl || generateDefaultCoverDataUrl();
+        document.getElementById('heroTrackTitle').textContent = track.title;
+        document.getElementById('heroTrackArtist').textContent = track.artist;
+        document.getElementById('heroCoverImg').src = cover;
+
+        document.getElementById('playerTrackTitle').textContent = track.title;
+        document.getElementById('playerTrackArtist').textContent = track.artist;
+        document.getElementById('vinylCenterImg').src = cover;
+        document.getElementById('fullCoverDisplayImg').src = cover;
+
+        document.getElementById('miniTitle').textContent = track.title;
+        document.getElementById('miniArtist').textContent = track.artist;
+        document.getElementById('miniCoverImg').src = cover;
+
+        document.getElementById('fullLyricsTitle').textContent = track.title;
+        document.getElementById('fullLyricsArtist').textContent = track.artist;
+        document.getElementById('fullLyricsBgCover').style.backgroundImage = `url(${cover})`;
+
+        const lyrics = track.lyrics || [];
+        const midBox = document.getElementById('midLyricsScroll');
+        const fullBox = document.getElementById('fullLyricsScrollBox');
+
+        if (!lyrics.length) {
+          midBox.innerHTML = `<p class="text-xs text-white/50">No synced lyrics yet — tap Expand or open Sync Studio.</p>`;
+          fullBox.innerHTML = `<p class="text-sm text-white/55">No lyrics synced for this track yet.</p>`;
+        } else {
+          midBox.innerHTML = lyrics.map(l => `<p class="lyric-line inactive text-xs sm:text-sm font-semibold w-full leading-relaxed">${escapeHtml(l.text)}</p>`).join('');
+          fullBox.innerHTML = lyrics.map(l => `<p class="lyric-line inactive text-lg sm:text-2xl font-bold w-full leading-relaxed">${escapeHtml(l.text)}</p>`).join('');
+          midBox.scrollTop = 0;
+          fullBox.scrollTop = 0;
+        }
+
+        document.getElementById('rawLyricsTextarea').value = lyrics
+          .map(l => `[${formatMMSScc(l.time)}] ${l.text}`)
+          .join('\n');
+      }
+
+      function renderAllViews() {
+        const filtered = tracks.filter(t =>
+          t.title.toLowerCase().includes(searchQuery) ||
+          t.artist.toLowerCase().includes(searchQuery)
+        );
+
+        document.getElementById('statTotalTracks').textContent = tracks.length;
+        const syncedCount = tracks.filter(t => t.lyrics && t.lyrics.length > 0).length;
+        document.getElementById('statLyricsCount').textContent = syncedCount;
+
+        // Dashboard Horizontal 3D Shelf Preview
+        const dashShelf = document.getElementById('dashboardShelfRow');
+        dashShelf.innerHTML = filtered.map(track => {
+          const realIdx = tracks.findIndex(t => t.id === track.id);
+          const isActive = realIdx === currentTrackIndex;
+          return `
+            <div data-action="play-book" data-id="${track.id}"
+                 style="background: ${track.spineColor || '#6B0733'}; color: ${track.spineTextColor || '#F9F2F7'};"
+                 class="book-spine-3d shrink-0 flex flex-col items-center justify-between py-4 px-2 ${isActive ? 'active-book' : ''}">
+              <span class="text-[9px] uppercase tracking-widest opacity-75 font-bold pointer-events-none">VOL ${realIdx + 1}</span>
+              <span class="vertical-title text-xs font-extrabold tracking-wide text-center pointer-events-none">${escapeHtml(track.title)}</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/40 pointer-events-none"></span>
+            </div>
+          `;
+        }).join('');
+
+        // Full 3D Bookshelf View
+        const fullGrid = document.getElementById('fullBookshelfGrid');
+        fullGrid.innerHTML = filtered.map(track => {
+          const realIdx = tracks.findIndex(t => t.id === track.id);
+          const isActive = realIdx === currentTrackIndex;
+          return `
+            <div data-action="open-book" data-id="${track.id}"
+                 style="background: ${track.spineColor || '#6B0733'}; color: ${track.spineTextColor || '#F9F2F7'};"
+                 class="book-spine-3d flex flex-col items-center justify-between py-4 px-2 ${isActive ? 'active-book' : ''}">
+              <span class="text-[9px] uppercase tracking-widest opacity-80 font-bold pointer-events-none">BOOK ${realIdx + 1}</span>
+              <span class="vertical-title text-xs font-extrabold tracking-wide text-center pointer-events-none">${escapeHtml(track.title)}</span>
+              <button data-action="instant-play-book" data-idx="${realIdx}"
+                      class="w-7 h-7 rounded-full bg-black/35 hover:bg-black/60 flex items-center justify-center text-[10px] text-white" title="Instant Play">
+                ▶
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        // Dashboard Queue List
+        const queueBox = document.getElementById('dashboardQueueList');
+        queueBox.innerHTML = filtered.map(track => {
+          const realIdx = tracks.findIndex(t => t.id === track.id);
+          const isActive = realIdx === currentTrackIndex;
+          return `
+            <div data-action="queue-play" data-idx="${realIdx}"
+                 class="glass-card rounded-2xl p-2.5 flex items-center justify-between gap-2.5 cursor-pointer ${isActive ? 'border-fae bg-fae/15' : ''}">
+              <div class="flex items-center gap-2.5 min-w-0 pointer-events-none">
+                <img src="${track.coverDataUrl}" class="w-9 h-9 rounded-xl object-cover shrink-0 border border-white/15" />
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-white truncate">${escapeHtml(track.title)}</div>
+                  <div class="text-[10px] text-white/60 truncate">${escapeHtml(track.artist)}</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold pointer-events-none ${isActive ? 'text-fae' : 'text-white/40'}">${isActive ? 'Playing' : '▶'}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // =========================================================================
+      // 10. 2-PAGE OPEN BOOK SPREAD MODAL
+      // =========================================================================
+      function openBookSpreadModal(trackId) {
+        const track = tracks.find(t => t.id === trackId);
+        if (!track) return;
+        modalTrackId = trackId;
+
+        document.getElementById('bookModalCover').src = track.coverDataUrl || generateDefaultCoverDataUrl();
+        document.getElementById('bookModalTitleInput').value = track.title;
+        document.getElementById('bookModalArtistInput').value = track.artist;
+        document.getElementById('spineColorPicker').value = track.spineColor || '#6B0733';
+        document.getElementById('spineTextColorPicker').value = track.spineTextColor || '#F9F2F7';
+
+        const lyricsBox = document.getElementById('bookModalLyricsPreview');
+        if (track.lyrics && track.lyrics.length) {
+          lyricsBox.innerHTML = track.lyrics
+            .map(l => `<p><span class="text-fae font-mono text-[10px]">[${formatMMSS(l.time)}]</span> ${escapeHtml(l.text)}</p>`)
+            .join('');
+        } else {
+          lyricsBox.innerHTML = `<p class="text-white/45 italic">Blank pages — open the Sync Studio to add lyrics for this song.</p>`;
+        }
+
+        const isBuiltIn = track.id === 'demo-nocturne-01' || track.id === 'demo-velvet-02';
+        document.getElementById('deleteBookBtn').style.display = isBuiltIn ? 'none' : 'inline-block';
+        document.getElementById('bookSpreadModal').classList.remove('hidden');
+      }
+
+      function closeBookSpread() {
+        document.getElementById('bookSpreadModal').classList.add('hidden');
+      }
+
+      async function saveBookCustomization() {
+        const track = tracks.find(t => t.id === modalTrackId);
+        if (!track) return;
+        track.title = document.getElementById('bookModalTitleInput').value.trim() || track.title;
+        track.artist = document.getElementById('bookModalArtistInput').value.trim() || track.artist;
+        track.spineColor = document.getElementById('spineColorPicker').value;
+        track.spineTextColor = document.getElementById('spineTextColorPicker').value;
+
+        await dbSaveTrack(track);
+        updateTrackMetadataUI();
+        renderAllViews();
+        showToast('Book spine updated!');
+      }
+
+      // =========================================================================
+      // 11. NAVIGATION & FILE UPLOADS
+      // =========================================================================
+      function switchTab(tabName) {
+        ['dashboard', 'shelf', 'player', 'lyrics'].forEach(t => {
+          const el = document.getElementById(`view-${t}`);
+          if (el) el.classList.toggle('hidden', t !== tabName);
+        });
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          if (btn.closest('#desktopNav')) {
+            btn.className = active
+              ? 'nav-btn w-12 h-12 rounded-2xl flex items-center justify-center transition-all bg-white/15 text-fae border border-fae/50 shadow-md'
+              : 'nav-btn w-12 h-12 rounded-2xl flex items-center justify-center transition-all text-white/65 hover:text-white hover:bg-white/10';
+          } else {
+            btn.className = active
+              ? 'nav-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] font-bold bg-white/15 text-fae border border-fae/40'
+              : 'nav-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] font-semibold text-white/65';
+          }
+        });
+      }
+
+      function setPlayerVisualMode(mode) {
+        const isTurntable = mode === 'turntable';
+        document.getElementById('turntableVisualWrap').classList.toggle('hidden', !isTurntable);
+        document.getElementById('coverVisualWrap').classList.toggle('hidden', isTurntable);
+
+        document.getElementById('modeTurntableBtn').className = isTurntable
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold theme-grad-cool text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-white/65 hover:text-white';
+
+        document.getElementById('modeCoverBtn').className = !isTurntable
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold theme-grad-cool text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-white/65 hover:text-white';
+      }
+
+      function handleSearchChange(val) {
+        searchQuery = (val || '').trim().toLowerCase();
+        const dInput = document.getElementById('searchInput');
+        const mInput = document.getElementById('mobileSearchInput');
+        if (dInput && dInput.value !== val) dInput.value = val;
+        if (mInput && mInput.value !== val) mInput.value = val;
+        renderAllViews();
+      }
+
+      document.getElementById('searchInput').addEventListener('input', (e) => handleSearchChange(e.target.value));
+      document.getElementById('mobileSearchInput').addEventListener('input', (e) => handleSearchChange(e.target.value));
+
+      document.getElementById('audioUploadInput').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        const paletteSwatches = [
+          { bg: '#6B0733', text: '#F9F2F7' },
+          { bg: '#2D1036', text: '#D97352' },
+          { bg: '#6850AD', text: '#FFFFFF' },
+          { bg: '#A30E2B', text: '#DFBBCA' }
+        ];
+
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const cleanName = file.name.replace(/\.[^/.]+$/, '');
+          const swatch = paletteSwatches[(tracks.length + i) % paletteSwatches.length];
+          const newTrack = {
+            id: 'track-' + Date.now() + '-' + i,
+            title: cleanName,
+            artist: 'Local Library',
+            spineColor: swatch.bg,
+            spineTextColor: swatch.text,
+            coverDataUrl: generateDefaultCoverDataUrl(swatch.bg, '#6850AD'),
+            audioBlob: file,
+            lyrics: [],
+            createdAt: Date.now()
+          };
+          await dbSaveTrack(newTrack);
+          tracks.push(newTrack);
+        }
+
+        e.target.value = '';
+        loadTrackByIndex(tracks.length - 1, true);
+        renderAllViews();
+        showToast(`Added ${files.length} track(s) to shelf!`);
+      });
+
+      document.getElementById('coverUploadInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const targetTrack = pendingCoverTarget === 'modal'
+            ? tracks.find(t => t.id === modalTrackId)
+            : getCurrentTrack();
+          if (!targetTrack) return;
+          targetTrack.coverDataUrl = reader.result;
+          await dbSaveTrack(targetTrack);
+          if (pendingCoverTarget === 'modal') {
+            document.getElementById('bookModalCover').src = reader.result;
+          }
+          updateTrackMetadataUI();
+          renderAllViews();
+          showToast('Vinyl & book cover updated!');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('bgUploadInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          document.getElementById('customBgLayer').style.backgroundImage = `url(${reader.result})`;
+          await dbSetSetting('playerBgUrl', reader.result);
+          showToast('Player background updated!');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      // =========================================================================
+      // 12. GLOBAL EVENT DELEGATION
+      // =========================================================================
+      document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-action]');
+        const menu = document.getElementById('playerDropdownMenu');
+
+        if (!btn) {
+          if (menu && !menu.classList.contains('hidden') && !e.target.closest('#playerDropdownMenu')) {
+            menu.classList.add('hidden');
+          }
+          return;
+        }
+
+        const action = btn.dataset.action;
+
+        switch (action) {
+          case 'switch-tab':
+            switchTab(btn.dataset.tab);
+            if (menu) menu.classList.add('hidden');
+            break;
+
+          case 'add-music':
+            document.getElementById('audioUploadInput').click();
+            break;
+
+          case 'open-vibes':
+            renderVibeSelectors();
+            document.getElementById('vibeSelectorModal').classList.remove('hidden');
+            if (menu) menu.classList.add('hidden');
+            break;
+
+          case 'close-vibes':
+            document.getElementById('vibeSelectorModal').classList.add('hidden');
+            break;
+
+          case 'apply-vibe':
+            applyVibe(btn.dataset.vibe, true);
+            break;
+
+          case 'apply-vibe-close':
+            applyVibe(btn.dataset.vibe, true);
+            document.getElementById('vibeSelectorModal').classList.add('hidden');
+            break;
+
+          case 'open-install':
+            document.getElementById('installHelpModal').classList.remove('hidden');
+            break;
+
+          case 'close-install':
+            document.getElementById('installHelpModal').classList.add('hidden');
+            break;
+
+          case 'toggle-play':
+            togglePlayPause();
+            break;
+
+          case 'next-track':
+            playNextTrack();
+            break;
+
+          case 'prev-track':
+            playPrevTrack();
+            break;
+
+          case 'skip':
+            skipSeconds(parseFloat(btn.dataset.delta || '0'));
+            break;
+
+          case 'set-speed':
+            setPlaybackSpeed(parseFloat(btn.dataset.speed || '1'));
+            break;
+
+          case 'toggle-reverb-pitch':
+            toggleDeepSlowedPitch();
+            break;
+
+          case 'player-mode':
+            setPlayerVisualMode(btn.dataset.mode);
+            break;
+
+          case 'toggle-player-menu':
+            if (menu) menu.classList.toggle('hidden');
+            break;
+
+          case 'toggle-full-lyrics':
+            document.getElementById('fullLyricsOverlay').classList.toggle('hidden');
+            break;
+
+          case 'upload-cover':
+            pendingCoverTarget = 'current';
+            document.getElementById('coverUploadInput').click();
+            if (menu) menu.classList.add('hidden');
+            break;
+
+          case 'upload-bg':
+            document.getElementById('bgUploadInput').click();
+            if (menu) menu.classList.add('hidden');
+            break;
+
+          case 'open-current-book': {
+            const cur = getCurrentTrack();
+            if (cur) openBookSpreadModal(cur.id);
+            if (menu) menu.classList.add('hidden');
+            break;
+          }
+
+          case 'play-book': {
+            const idx = tracks.findIndex(t => t.id === btn.dataset.id);
+            if (idx !== -1) {
+              loadTrackByIndex(idx, true);
+              renderAllViews();
+            }
+            break;
+          }
+
+          case 'open-book':
+            openBookSpreadModal(btn.dataset.id);
+            break;
+
+          case 'instant-play-book': {
+            e.stopPropagation();
+            const idx = parseInt(btn.dataset.idx, 10);
+            if (!Number.isNaN(idx)) {
+              loadTrackByIndex(idx, true);
+              renderAllViews();
+              switchTab('player');
+            }
+            break;
+          }
+
+          case 'queue-play': {
+            const idx = parseInt(btn.dataset.idx, 10);
+            if (!Number.isNaN(idx)) {
+              loadTrackByIndex(idx, true);
+              renderAllViews();
+            }
+            break;
+          }
+
+          case 'close-book-modal':
+            closeBookSpread();
+            break;
+
+          case 'spine-preset':
+            document.getElementById('spineColorPicker').value = btn.dataset.bg;
+            document.getElementById('spineTextColorPicker').value = btn.dataset.text;
+            break;
+
+          case 'save-book-style':
+            await saveBookCustomization();
+            break;
+
+          case 'play-book-modal': {
+            const idx = tracks.findIndex(t => t.id === modalTrackId);
+            if (idx !== -1) {
+              loadTrackByIndex(idx, true);
+              renderAllViews();
+            }
+            closeBookSpread();
+            switchTab('player');
+            break;
+          }
+
+          case 'edit-book-lyrics': {
+            const idx = tracks.findIndex(t => t.id === modalTrackId);
+            if (idx !== -1) {
+              loadTrackByIndex(idx, false);
+              renderAllViews();
+            }
+            closeBookSpread();
+            switchTab('lyrics');
+            break;
+          }
+
+          case 'change-book-cover':
+            pendingCoverTarget = 'modal';
+            document.getElementById('coverUploadInput').click();
+            break;
+
+          case 'delete-book':
+            if (modalTrackId && modalTrackId !== 'demo-nocturne-01' && modalTrackId !== 'demo-velvet-02') {
+              await dbDeleteTrack(modalTrackId);
+              tracks = tracks.filter(t => t.id !== modalTrackId);
+              closeBookSpread();
+              loadTrackByIndex(0, false);
+              renderAllViews();
+              showToast('Book removed from shelf');
+            }
+            break;
+
+          case 'load-studio-lines':
+            loadLinesIntoStudio();
+            break;
+
+          case 'save-synced-lyrics':
+            await saveSyncedLyrics();
+            break;
+
+          case 'stretch-timestamps':
+            stretchTimestamps(parseFloat(btn.dataset.factor || '1'));
+            break;
+
+          case 'undo-stamp':
+            undoLastStamp();
+            break;
+
+          case 'stamp-line':
+            stampCurrentLine();
+            break;
+
+          case 'nudge-line':
+            nudgeLineTime(parseInt(btn.dataset.idx, 10), parseFloat(btn.dataset.delta));
+            break;
+        }
+      });
+
+      // =========================================================================
+      // 13. HELPERS & BOOTSTRAP
+      // =========================================================================
+      function showToast(msg) {
+        const toast = document.getElementById('toastBanner');
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.add('opacity-0'), 2400);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      async function initApp() {
+        const savedVibe = await dbGetSetting('activeVibeId');
+        applyVibe(savedVibe || activeVibeId, false);
+
+        tracks = await dbGetAllTracks();
+
+        if (tracks.length === 0) {
+          const demo1 = {
+            id: 'demo-nocturne-01',
+            title: 'Nocturne in Blood & Opal',
+            artist: 'Thorn & Blood Velvet Synth',
+            spineColor: '#6B0733',
+            spineTextColor: '#F9F2F7',
+            coverDataUrl: generateDefaultCoverDataUrl('#6B0733', '#D97352'),
+            audioBlob: createAmbientSynthWavBlob(0),
+            lyrics: [
+              { time: 0.50, text: 'Velvet shadows fall across the room' },
+              { time: 4.50, text: 'Crimson echoes in the midnight bloom' },
+              { time: 9.00, text: 'Slow the tempo, let the vinyl spin' },
+              { time: 13.80, text: 'Thorn and blood beneath the opal sky' },
+              { time: 18.60, text: 'Every note suspended in the dark' },
+              { time: 22.50, text: 'Fading softly into amethyst light' }
+            ],
+            createdAt: Date.now()
+          };
+          const demo2 = {
+            id: 'demo-velvet-02',
+            title: 'Jellyfish Drift (Slowed)',
+            artist: 'Insomnia & Orbital Ensemble',
+            spineColor: '#8D13B3',
+            spineTextColor: '#DFBBCA',
+            coverDataUrl: generateDefaultCoverDataUrl('#1E0685', '#E62662'),
+            audioBlob: createAmbientSynthWavBlob(1),
+            lyrics: [
+              { time: 0.60, text: 'Bioluminescent waves beneath the tide' },
+              { time: 5.00, text: 'Floating through the orbital kingdom night' },
+              { time: 10.20, text: 'Neon violet glowing on the glass' },
+              { time: 15.50, text: 'Drifting slower as the hours pass' },
+              { time: 20.40, text: 'Until the morning finds the velvet shore' }
+            ],
+            createdAt: Date.now() + 1
+          };
+          await dbSaveTrack(demo1);
+          await dbSaveTrack(demo2);
+          tracks = [demo1, demo2];
+        }
+
+        const savedBg = await dbGetSetting('playerBgUrl');
+        if (savedBg) {
+          document.getElementById('customBgLayer').style.backgroundImage = `url(${savedBg})`;
+        }
+
+        loadTrackByIndex(0, false);
+        renderAllViews();
+        startVinylAnimationLoop();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
+```
